@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css2?family=Frijole&display=swap');
+/* Mantengo Frijole */
+
+@import url('https://fonts.googleapis.com/css2?family=Caprasimo&display=swap');
+/* Caprasimo para el nombre */
+
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap');
+/* Dancing Script para el subtítulo */
+
+
+body {
+  margin: 0;
+  padding: 0;
+  /* Degradado oscuro para un fondo de estrellas/partículas profesional */
+  background: linear-gradient(135deg, #0d0d0d 0%, #1a0033 100%); 
+  color: #fff;
+  overflow: hidden;
+  height: 100vh;
+  font-weight: 900;
+}
+
+.home-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+  flex-direction: column;
+  position: relative;
+}
+
+/* --- PARTÍCULAS (Reemplazo de Hearts) --- */
+.particles-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  /* Añadimos un pequeño filtro de blur al contenedor para un efecto de profundidad */
+  filter: blur(0.5px); 
+}
+
+.particle {
+  position: absolute;
+  /* Se animan con GSAP, aquí solo definimos la base */
+  background-color: #ffffff; 
+  box-shadow: 0 0 5px #ffccff, 0 0 10px #ff66cc; /* Efecto de brillo */
+  border-radius: 50%;
+}
+/* ------------------------------------- */
+.birth-date {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(1.5rem, 5vw, 3rem);
+  color: #ff99ff;
+  text-shadow: 0 0 8px #ff66cc, 0 0 15px #ff99ff;
+  margin-bottom: 1rem;
+  opacity: 0; /* Inicia invisible para animación */
+}
+
+
+/* CONTENIDO */
+.content {
+  max-width: 100%;  
+  position: relative;
+  z-index: 2; /* Aseguramos que el contenido esté sobre las partículas */
+  padding: 20px;
+}
+
+.title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: nowrap;
+  font-size: clamp(2rem, 10vw, 8rem);
+  margin: 0;
+  font-family: 'Frijole', cursive;
+}
+
+.letter {
+  display: inline-block;
+  color: #b76eff;
+  /* Más brillo y neón para el título */
+  text-shadow: 0 0 10px #a833ff, 0 0 20px #d966ff, 0 0 40px #a833ff, 0 0 80px #a833ff; 
+  opacity: 0;
+}
+
+.subtitle {
+  margin-top: 2.5rem;
+  font-size: clamp(1.8rem, 6vw, 3.8rem); /* Ajustado para mejor legibilidad en móviles */
+  font-weight: 700;
+  color: #d8baff;
+  letter-spacing: 0.05em;
+  font-family: "Dancing Script", cursive;
+}
+
+.name {
+  font-family: 'Caprasimo', cursive;
+  font-size: clamp(1.5rem, 7vw, 7rem);
+  color: #ffccff;
+  text-shadow: 0 0 15px #ff66cc, 0 0 30px #ff99ff, 0 0 50px #ff66cc;
+  letter-spacing: 0.1em;
+}
+
+.text {
+  margin-top: 1.2rem;
+  font-size: clamp(1rem, 3vw, 1.6rem);
+  color: #ddd;
+  text-shadow: 0 0 8px #550099;
+  line-height: 1.5;
+}
+
+.btn-birthday {
+  font-family: 'Caprasimo', cursive;
+  font-size: 1.2rem; /* Ligeramente más grande */
+  padding: 0.8rem 2.5rem; /* Más padding */
+  color: #fff;
+  background: linear-gradient(45deg, #ff66cc, #cc33ff);
+  border: 3px solid #ffccff; /* Borde sutil */
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 0 15px #cc33ff, inset 0 0 5px #fff; /* Más relieve */
+  transition: all 0.3s ease;
+  margin-top: 2.5rem;
+}
+
+.btn-birthday:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 25px #ff99ff, inset 0 0 10px #fff;
+  filter: brightness(1.1);
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .title {
+    font-size: clamp(3rem, 12vw, 5rem);
+  }
+  .subtitle {
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+    margin-top: 1.5rem;
+  }
+  .text {
+    font-size: clamp(0.9rem, 4vw, 1.3rem);
+  }
+}

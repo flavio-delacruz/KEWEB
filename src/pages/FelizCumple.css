@@ -1,0 +1,250 @@
+@import url('https://fonts.googleapis.com/css2?family=Caprasimo&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap');
+
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #0d0d0d 0%, #1a0033 100%);
+  color: #fff;
+  overflow-x: hidden;
+  overflow-y: auto;
+  min-height: 100vh;
+  font-family: 'Dancing Script', cursive;
+}
+
+.felizcumple-container {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.title {
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  color: #ff66cc;
+  text-shadow: 0 0 10px #ff66cc, 0 0 20px #d966ff;
+  margin-bottom: 0.5rem;
+
+  font-family: 'Frijole', cursive;
+}
+
+.subtitle {
+  font-size: clamp(1.2rem, 4vw, 2rem);
+  color: #d8baff;
+  margin-bottom: 2rem;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 1rem;
+  justify-items: center;
+  margin-bottom: 2rem;
+}
+
+.card-message {
+  position: relative;
+  padding: 1.2rem 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  box-shadow: 0 0 25px rgba(255, 102, 204, 0.5);
+  color: #fff;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  font-family: 'Caprasimo', cursive;
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+  text-align: center;
+  overflow: hidden;
+}
+
+.card-message::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  font-size: 1.3rem;
+  opacity: 0.9;
+}
+
+.card-message::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #ff66cc, #b76eff);
+  animation: shine 2.5s infinite linear;
+}
+.highlight-key {
+  text-transform: uppercase;       /* Texto en mayúsculas */
+  color: #ff66cc;                  /* Color llamativo */
+  font-family: 'Dancing Script', sans-serif; /* Tipografía distinta */
+  font-weight: 700;                /* Más destacado */
+  text-shadow: 0 0 6px #ff99e6, 0 0 12px #ff66cc; /* Efecto glow sutil */
+}
+
+.highlight-key.animate {
+  display: inline-block;
+  animation: popIn 0.6s ease forwards;
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.5); opacity: 0; }
+  60% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@keyframes shine {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.highlight {
+  color: #ff99e6;
+  font-family: 'Dancing Script', cursive;
+  font-weight: 700;
+}
+
+.card-icons {
+  margin-top: 0.5rem;
+}
+
+.card-icons .icon {
+  margin: 0 5px;
+  font-size: 1.2rem;
+}
+
+.final-message {
+  font-size: clamp(2rem, 5vw, 2.5rem);
+  color: #d8baff;
+  font-family: 'Dancing Script', cursive;
+  text-shadow: 0 0 6px #550099;
+  line-height: 1.5;
+  margin-top: 2rem;
+}
+
+/* Corazones flotando */
+.hearts {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.heart {
+  position: absolute;
+  font-size: 1.2rem;
+  color: #ff66cc;
+  opacity: 0.7;
+}
+
+
+.hearts-container {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* para que no interfiera con clicks */
+  overflow: hidden;
+  z-index: 0;
+}
+.birthdate {
+  font-family: "Dancing Script", cursive;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  color: #ff99ff;
+  text-shadow: 0 0 10px #ff66cc, 0 0 20px #ff99ff;
+  margin: 0.5rem 0 1rem 0;
+  animation: fadeInDown 1s ease forwards;
+}
+
+.heart {
+  position: absolute;
+  bottom: -50px;
+  width: 20px;
+  height: 20px;
+  background-color: #ff66cc;
+  transform: rotate(45deg);
+  opacity: 0.8;
+  animation: floatUp linear infinite;
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: #ff66cc;
+  border-radius: 50%;
+}
+
+.heart::before {
+  top: -10px;
+  left: 0;
+}
+
+.heart::after {
+  left: 10px;
+  top: 0;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateX(0) translateY(0) rotate(10deg);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateX(20px) translateY(-150px) rotate(30deg);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateX(-20px) translateY(-300px) rotate(30deg);
+    opacity: 0;
+  }
+}
+
+/* Animaciones aleatorias para cada corazón */
+.heart:nth-child(odd) {
+  animation-duration: 6s;
+  left: 10%;
+}
+.heart:nth-child(even) {
+  animation-duration: 8s;
+  left: 70%;
+}
+.heart:nth-child(3) { animation-duration: 5s; left: 40%; }
+.heart:nth-child(4) { animation-duration: 7s; left: 60%; }
+
+/* Media query para pantallas ≤ 500px */
+@media (max-width: 500px) {
+  .cards-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+  }
+
+  .card-message {
+    font-size: 0.95rem;
+    padding: 1rem 0.8rem;
+  }
+
+  .card-icons .icon {
+    font-size: 1rem;
+  }
+
+  .title {
+    font-size: clamp(1.5rem, 5vw, 3rem);
+  }
+
+  .subtitle {
+    font-size: clamp(1rem, 4vw, 1.6rem);
+  }
+
+  .final-message {
+    font-size: clamp(0.9rem, 3vw, 1.1rem);
+  }
+}
